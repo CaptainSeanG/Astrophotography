@@ -470,6 +470,25 @@ const galleryData = [
     ]
   },
   {
+    "id": "ngc1491",
+    "name": "NGC 1491 Fossil Footprint",
+    "aliases": "NGC1491",
+    "type": "Nebula",
+    "subtype": "Emission nebula",
+    "finished": "2026-11-20T20:26:18.8957656-07:00",
+    "width": 2000,
+    "height": 2000,
+    "images": {
+      "thumb": "images/ngc1491-b6f9f9258750617118d4-thumb.webp",
+      "preview": "images/ngc1491-b6f9f9258750617118d4-preview.webp",
+      "full": "images/ngc1491-b6f9f9258750617118d4-full.webp"
+    },
+    "sha256": "b6f9f9258750617118d42af18b076ecde20e62c5579ca4f2a61a157cce0c7d2a",
+    "integrationSeconds": null,
+    "filters": [],
+    "capturedHours": 16.38
+  },
+  {
     "id": "ngc1624",
     "name": "NGC 1624",
     "aliases": "NGC1624",
@@ -829,25 +848,6 @@ const galleryData = [
     "integrationSeconds": null,
     "filters": [],
     "capturedHours": 10.67
-  },
-  {
-    "id": "ngc7331",
-    "name": "NGC 7331",
-    "aliases": "NGC7331",
-    "finished": "2026-11-01T20:39:38.1623381-07:00",
-    "width": 2984,
-    "height": 2981,
-    "images": {
-      "thumb": "images/ngc7331-e33c62069ccfc531b4ed-thumb.webp",
-      "preview": "images/ngc7331-e33c62069ccfc531b4ed-preview.webp",
-      "full": "images/ngc7331-e33c62069ccfc531b4ed-full.webp"
-    },
-    "sha256": "e33c62069ccfc531b4edbcb2ce0d731a264e2f8e4dc63579c964f7be15d427eb",
-    "integrationSeconds": null,
-    "filters": [],
-    "capturedHours": 5.58,
-    "type": "Galaxy",
-    "subtype": "Spiral galaxy"
   },
   {
     "id": "ngc7380",
@@ -1414,22 +1414,22 @@ const galleryData = [
     "capturedHours": null
   },
   {
-    "id": "ngc1491",
-    "name": "NGC 1491 Fossil Footprint",
-    "aliases": "NGC1491",
-    "type": "Nebula",
-    "subtype": "Emission nebula",
-    "finished": "2026-11-21T03:26:18.8957656+00:00",
-    "width": 2000,
-    "height": 2000,
+    "id": "ngc7331",
+    "name": "NGC 7331",
+    "aliases": "NGC7331",
+    "type": "Galaxy",
+    "subtype": "Spiral galaxy",
+    "finished": "2026-11-21T20:56:53.9206105+00:00",
+    "width": 2946,
+    "height": 2957,
     "images": {
-      "thumb": "images/ngc1491-b6f9f9258750617118d4-thumb.webp",
-      "preview": "images/ngc1491-b6f9f9258750617118d4-preview.webp",
-      "full": "images/ngc1491-b6f9f9258750617118d4-full.webp"
+      "thumb": "images/ngc7331-5a190ae2669488ab3da4-thumb.webp",
+      "preview": "images/ngc7331-5a190ae2669488ab3da4-preview.webp",
+      "full": "images/ngc7331-5a190ae2669488ab3da4-full.webp"
     },
-    "sha256": "b6f9f9258750617118d42af18b076ecde20e62c5579ca4f2a61a157cce0c7d2a",
+    "sha256": "5a190ae2669488ab3da48e7d9de79a1dbb5b9b3f70964e43a0184e2609e02bc5",
     "integrationSeconds": null,
     "filters": [],
-    "capturedHours": 16.38
+    "capturedHours": 5.58
   }
 ];
