@@ -1,0 +1,32 @@
+name: Preserve astronomy favicons
+on:
+  push:
+    branches: [main]
+    paths: ['**.html', 'favicon*', 'apple-touch-icon.png', 'scripts/favicons.mjs', '.github/workflows/favicons.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+jobs:
+  preserve:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/favicons.mjs --write
+      - run: node scripts/favicons.mjs
+      - name: Preserve references after automated generation
+        run: |
+          if ! git diff --quiet -- '*.html'; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add -- '*.html'
+            git commit -m 'Restore astronomy favicon references after generation'
+            git push
+          fi
+      - name: Publish validated site through existing Pages branch build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST repos/${{ github.repository }}/pages/builds
