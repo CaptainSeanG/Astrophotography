@@ -1,5 +1,9 @@
 // Object types are keyed by the LIGHT Library’s canonical target IDs.
 const targetCatalog = {
+  "ngc2371": {"type":"Nebula","subtype":"Planetary nebula","aliases":"NGC 2371/2"},
+  "ngc2392": {"type":"Nebula","subtype":"Planetary nebula","aliases":"Lion Nebula, Caldwell 39"},
+  "ngc772": {"type":"Galaxy","subtype":"Spiral galaxy","name":"Fiddlehead Galaxy","aliases":"NGC 772, Arp 78"},
+  "ngc1514": {"type":"Nebula","subtype":"Planetary nebula","name":"Crystal Ball Nebula","aliases":"NGC 1514"},
   "ngc2244": {"subtype":"Open cluster in an emission nebula","type":"Open cluster","tags":["Nebula","Emission nebula"],"aliases":"NGC 2244, NGC 2237","name":"Rosette Nebula"},
   "ngc2359": {"subtype":"Emission nebula","aliases":"NGC 2359, Thor's Helmet","type":"Nebula","name":"Thor's Helmet"},
   "ic1396a": {"type":"Nebula","subtype":"Dark nebula","name":"Elephant’s Trunk Nebula","aliases":"IC 1396A"},
