@@ -850,6 +850,25 @@ const galleryData = [
     "capturedHours": 10.67
   },
   {
+    "id": "ngc7331",
+    "name": "NGC 7331",
+    "aliases": "NGC7331",
+    "type": "Galaxy",
+    "subtype": "Spiral galaxy",
+    "finished": "2026-11-21T13:56:53.9206105-07:00",
+    "width": 2946,
+    "height": 2957,
+    "images": {
+      "thumb": "images/ngc7331-5a190ae2669488ab3da4-thumb.webp",
+      "preview": "images/ngc7331-5a190ae2669488ab3da4-preview.webp",
+      "full": "images/ngc7331-5a190ae2669488ab3da4-full.webp"
+    },
+    "sha256": "5a190ae2669488ab3da48e7d9de79a1dbb5b9b3f70964e43a0184e2609e02bc5",
+    "integrationSeconds": null,
+    "filters": [],
+    "capturedHours": 5.58
+  },
+  {
     "id": "ngc7380",
     "name": "NGC 7380 Wizard Nebula",
     "aliases": "NGC 7380, NGC 7380 Wizard Nebula, NGC7380",
@@ -1414,22 +1433,85 @@ const galleryData = [
     "capturedHours": null
   },
   {
-    "id": "ngc7331",
-    "name": "NGC 7331",
-    "aliases": "NGC7331",
-    "type": "Galaxy",
-    "subtype": "Spiral galaxy",
-    "finished": "2026-11-21T20:56:53.9206105+00:00",
-    "width": 2946,
-    "height": 2957,
+    "id": "ngc2392",
+    "name": "NGC 2392",
+    "aliases": "Lion Nebula, NGC 2392, NGC2392",
+    "finished": "2026-12-07T15:51:40.0210000+00:00",
+    "width": 2993,
+    "height": 2994,
     "images": {
-      "thumb": "images/ngc7331-5a190ae2669488ab3da4-thumb.webp",
-      "preview": "images/ngc7331-5a190ae2669488ab3da4-preview.webp",
-      "full": "images/ngc7331-5a190ae2669488ab3da4-full.webp"
+      "thumb": "images/ngc2392-1616e4afac63082f93c9-thumb.webp",
+      "preview": "images/ngc2392-1616e4afac63082f93c9-preview.webp",
+      "full": "images/ngc2392-1616e4afac63082f93c9-full.webp"
     },
-    "sha256": "5a190ae2669488ab3da48e7d9de79a1dbb5b9b3f70964e43a0184e2609e02bc5",
+    "sha256": "1616e4afac63082f93c9b44608d4b644a458bde694a09f2b8f94695b7e19cc85",
+    "integrationSeconds": 6900.0,
+    "filters": [
+      {
+        "filter": "L-eXtreme",
+        "seconds": 6900,
+        "frames": 23
+      }
+    ],
+    "capturedHours": 3.75,
+    "type": "Nebula",
+    "subtype": "Planetary nebula"
+  },
+  {
+    "id": "ngc1514",
+    "name": "NGC 1514",
+    "aliases": "Crystal Ball Nebula, NGC 1514, NGC1514",
+    "finished": "2026-12-07T22:38:01.8001539+00:00",
+    "width": 2991,
+    "height": 2969,
+    "images": {
+      "thumb": "images/ngc1514-497201a796a7da8aeeed-thumb.webp",
+      "preview": "images/ngc1514-497201a796a7da8aeeed-preview.webp",
+      "full": "images/ngc1514-497201a796a7da8aeeed-full.webp"
+    },
+    "sha256": "497201a796a7da8aeeeda65ac3d08e2a61d2f78614eb9eafecc4819233a0dafc",
     "integrationSeconds": null,
     "filters": [],
-    "capturedHours": 5.58
+    "capturedHours": 4,
+    "type": "Nebula",
+    "subtype": "Planetary nebula"
+  },
+  {
+    "id": "ngc2371",
+    "name": "NGC 2371",
+    "aliases": "NGC 2371, NGC 2371/2, NGC2371",
+    "finished": "2026-12-07T21:13:36.5386509+00:00",
+    "width": 1500,
+    "height": 1500,
+    "images": {
+      "thumb": "images/ngc2371-f0b9c7adb0cc9ad1bc34-thumb.webp",
+      "preview": "images/ngc2371-f0b9c7adb0cc9ad1bc34-preview.webp",
+      "full": "images/ngc2371-f0b9c7adb0cc9ad1bc34-full.webp"
+    },
+    "sha256": "f0b9c7adb0cc9ad1bc344792fb0f123656b3c17801f81e2a02dec848072d1d82",
+    "integrationSeconds": null,
+    "filters": [],
+    "capturedHours": 3.58,
+    "type": "Nebula",
+    "subtype": "Planetary nebula"
+  },
+  {
+    "id": "ngc772",
+    "name": "NGC 772 - Fiddlehead Galaxy",
+    "aliases": "Fiddlehead Galaxy, NGC 772, NGC 772 - Fiddlehead Galaxy, NGC772",
+    "finished": "2026-12-07T20:40:38.8813876+00:00",
+    "width": 2000,
+    "height": 2000,
+    "images": {
+      "thumb": "images/ngc772-96f1fa527e6e228665e8-thumb.webp",
+      "preview": "images/ngc772-96f1fa527e6e228665e8-preview.webp",
+      "full": "images/ngc772-96f1fa527e6e228665e8-full.webp"
+    },
+    "sha256": "96f1fa527e6e228665e8f21b3861138172a601ff67ba9d9e354a18fa2c93bbb3",
+    "integrationSeconds": null,
+    "filters": [],
+    "capturedHours": 5.5,
+    "type": "Galaxy",
+    "subtype": "Spiral galaxy"
   }
 ];
