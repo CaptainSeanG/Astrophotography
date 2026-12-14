@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Explore Sean Gallagher’s photographs of galaxies, nebulae, and the night sky.">
   <title>Sean Gallagher Astrophotography</title>
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=9">
   <script defer src="gallery-data.js"></script>
   <script defer src="target-catalog.js?v=2"></script>
   <script defer src="target-details.js"></script>
-  <script defer src="gallery.js?v=4"></script>
+  <script defer src="gallery.js?v=5"></script>
   <script defer src="moon-assets/suncalc.js"></script>
   <script defer src="moon-phase.js?v=2"></script>
   <!-- astronomy-favicons:start -->
@@ -40,7 +40,10 @@
       <div class="wrap hero-content">
         <h1 id="hero-title">Sean Gallagher<br><em>Astrophotography</em></h1>
         <p>Exploring the universe, one photograph at a time.</p>
-        <a class="primary" href="#gallery">Explore the gallery <span aria-hidden="true">↓</span></a>
+        <div class="hero-links">
+          <a class="primary" href="#gallery">Explore the gallery <span aria-hidden="true">↓</span></a>
+          <a class="mosaic-link" href="rosette.html"><span aria-hidden="true">↔</span> Watch the Rosette mosaic grow</a>
+        </div>
       </div>
       <button class="hero-credit" type="button" data-target="m106">Messier 106 <span aria-hidden="true">↗</span></button>
     </section>
@@ -77,6 +80,7 @@
       <div class="detail-photo"><button id="enlarge" type="button" aria-label="Open full-resolution viewer"><img id="preview" alt=""><span>View full resolution ↗</span></button></div>
       <section class="detail-copy"><button class="close" id="close-detail" type="button" aria-label="Close photograph" autofocus>×</button>
         <p id="detail-alias" class="alias"></p><h2 id="detail-title"></h2><p id="description"></p>
+        <a hidden class="mosaic-link" id="rosette-link" href="rosette.html">Explore the 12-panel Rosette mosaic <span aria-hidden="true">→</span></a>
         <dl id="facts" aria-describedby="capture-note"></dl>
         <p id="capture-note">¹ Total captured in the LIGHT Library for this target.</p>
         <p id="image-note" hidden></p>

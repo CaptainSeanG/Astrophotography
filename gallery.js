@@ -88,6 +88,7 @@ function openDetail(target) {
   byId('detail-alias').textContent = target.aliases;
   byId('detail-title').textContent = target.name;
   byId('description').textContent = target.description ?? '';
+  byId('rosette-link').hidden = target.id !== 'ngc2244';
   byId('description').hidden = !target.description;
   const source = byId('source');
   source.hidden = !target.source;

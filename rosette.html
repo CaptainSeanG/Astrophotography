@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Building the Rosette Nebula mosaic · Sean Gallagher Astrophotography</title>
+  <meta name="description" content="Slide between two and three nights of the Rosette Nebula and see how Sean Gallagher joined 101 five-minute exposures across 12 overlapping fields.">
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="rosette/story.css">
+  <script defer src="rosette/compare.js"></script>
+</head>
+<body>
+  <header class="top"><div class="wrap nav">
+    <a class="brand" href="index.html"><span aria-hidden="true">✦</span> Sean Gallagher <small>Astrophotography</small></a>
+    <nav aria-label="Main navigation"><a href="index.html#gallery">Gallery</a><a href="equipment.html">Equipment</a><a href="index.html#about">About</a></nav>
+  </div></header>
+  <main class="wrap">
+    <section id="compare" aria-labelledby="title">
+      <div class="intro">
+        <p class="kicker">December 11–14, 2026</p>
+        <h1 id="title">The Rosette <em>Nebula</em></h1>
+        <p class="lead">What did one more night reveal?</p>
+        <p class="story">After two nights, a piece of the ring was still missing. On the third night I filled that gap and photographed a new row of sky above the nebula.</p>
+        <p class="hint" id="guide">Drag the divider to the left. Watch the upper right as the missing arc appears. Black areas mark sky I hadn’t photographed.</p>
+        <div class="jump"><a href="#assembly">How I built the mosaic ↓</a><a href="rosette/framed.webp">Finished photograph ↗</a></div>
+      </div>
+      <figure id="viewer-mosaic">
+        <div class="sky">
+          <img src="rosette/three.webp" alt="The three-night Rosette with the red ring surrounding its pale blue center" draggable="false">
+          <div class="earlier"><img src="rosette/two.webp" alt="The two-night mosaic with the northern fields and upper right missing" draggable="false"></div>
+          <div class="divider" aria-hidden="true"><span>‹ ›</span></div>
+          <input type="range" min="0" max="100" value="90" aria-label="Two-night image visible" aria-describedby="guide">
+        </div>
+        <div class="choices">
+          <button data-pos="100">Two nights<small>5h 55m</small></button>
+          <button data-pos="50">Split</button>
+          <button data-pos="0">Three nights<small>8h 25m</small></button>
+          <button id="expand" aria-pressed="false">Enlarge</button>
+        </div>
+        <noscript><a href="rosette/two.webp">Two nights</a> · <a href="rosette/three.webp">Three nights</a></noscript>
+      </figure>
+    </section>
+    <section id="assembly" aria-labelledby="how">
+      <div>
+        <p class="kicker">101 exposures · 12 panels · 8h 25m</p>
+        <h2 id="how">How the pieces fit</h2>
+        <h3>Photograph a patch of sky</h3>
+        <p>Through my ES127 refractor, the Rosette spills well beyond the camera frame. I moved the telescope between overlapping patches, called panels. Each five-minute exposure recorded just one patch. The third night added 30 exposures to the first 71.</p>
+        <h3>Let the stars place each panel</h3>
+        <p>I used calibration frames to correct sensor patterns and uneven illumination. Then I matched stars to a sky catalog to find exactly where the camera pointed. Two frames labeled P03 actually landed near P12. Those two frames gave me the upper left corner.</p>
+        <h3>Join the overlapping edges</h3>
+        <p>I aligned and averaged exposures of the same patch to reduce noise. Stars shared by neighboring panels helped me match brightness. I blended the edges gradually so faint clouds of gas could continue across the joins.</p>
+        <h3>Bring out the color</h3>
+        <p>Only after joining the panels did I brighten the faint gas and adjust the color. In this HOO palette, hydrogen light contributes red and oxygen light contributes green and blue. I processed the stars separately and added them back over the nebula.</p>
+      </div>
+      <figure>
+        <a href="rosette/coverage.webp"><img loading="lazy" width="2450" height="2004" src="rosette/coverage.webp" alt="Twelve overlapping fields in four rows of three. Gold outlines show the four new fields. On the time map, pale strips reveal where adjacent panels overlap."></a>
+        <figcaption>Follow the gold outlines to find the third night’s new fields. The pale strips on the right collected light from more than one panel. The full 8 hours and 25 minutes are spread across the sky. P12 received just 10 minutes. <a href="rosette/coverage.webp">Enlarge map ↗</a></figcaption>
+      </figure>
+    </section>
+    <footer><a href="#compare">↑ Back to the comparison</a><a href="index.html#gallery">Explore the gallery →</a></footer>
+  </main>
+</body>
+</html>
