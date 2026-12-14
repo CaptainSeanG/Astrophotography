@@ -6,6 +6,19 @@
   const total = fields.length;
   let timer = null;
   let step = 1;
+  let fadeTimer;
+  let autoHidden = false;
+  const outlines = get('outlines');
+
+  function setOverlay(visible) {
+    outlines.checked = visible;
+    get('build').classList.toggle('clean', !visible);
+    const labels = get('field-buttons');
+    if (!visible && labels.contains(document.activeElement)) {
+      outlines.focus({preventScroll:true});
+    }
+    labels.inert = !visible;
+  }
 
   function stop() {
     clearInterval(timer);
@@ -32,7 +45,21 @@
   });
 
   function show(value, playing = false) {
+    clearTimeout(fadeTimer);
     step = Math.max(1, Math.min(total, value));
+    if (step < total && autoHidden) {
+      autoHidden = false;
+      setOverlay(true);
+    }
+    if (step === total && outlines.checked) {
+      fadeTimer = setTimeout(() => {
+        autoHidden = true;
+        setOverlay(false);
+      }, 1200);
+    }
+    const photo = get('field-map').querySelector('image');
+    if (step === total) photo.removeAttribute('clip-path');
+    else photo.setAttribute('clip-path', 'url(#exposed)');
     if (!playing || step === total) stop();
     const current = fields[step - 1];
     slider.value = step;
@@ -64,8 +91,10 @@
   get('back').onclick = () => show(step - 1);
   get('next').onclick = () => show(step + 1);
   get('all').onclick = () => show(total);
-  get('outlines').onchange = event => {
-    get('build').classList.toggle('clean', !event.target.checked);
+  outlines.onchange = () => {
+    clearTimeout(fadeTimer);
+    autoHidden = false;
+    setOverlay(outlines.checked);
   };
   play.onclick = () => {
     if (timer !== null) return stop();

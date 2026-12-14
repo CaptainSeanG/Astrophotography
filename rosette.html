@@ -6,10 +6,11 @@
   <title>Building the Rosette Nebula mosaic · Sean Gallagher Astrophotography</title>
   <meta name="description" content="Slide between two and three nights of the Rosette Nebula and see how Sean Gallagher joined 101 five-minute exposures across 12 overlapping fields.">
   <link rel="stylesheet" href="style.css?v=10">
-  <link rel="stylesheet" href="rosette/story.css?v=2">
+  <link rel="stylesheet" href="rosette/story.css?v=3">
   <script defer src="rosette/compare.js"></script>
   <script defer src="rosette/fields.js"></script>
-  <script defer src="rosette/build.js"></script>
+  <script defer src="rosette/build.js?v=2"></script>
+  <script defer src="rosette/stack.js"></script>
   <!-- astronomy-favicons:start -->
   <link rel="icon" href="/Astrophotography/favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" type="image/png" sizes="16x16" href="/Astrophotography/favicon-16x16.png">
@@ -33,7 +34,7 @@
         <p class="lead">What did one more night reveal?</p>
         <p class="story">After two nights, a piece of the ring was still missing. On the third night I filled that gap and photographed a new row of sky above the nebula.</p>
         <p class="hint" id="guide">Drag the divider to the left. Watch the upper right as the missing arc appears. Black areas mark sky I hadn’t photographed.</p>
-        <div class="jump"><a href="#build">Build the mosaic panel by panel ↓</a><a href="rosette/full.webp">Finished photograph ↗</a></div>
+        <div class="jump"><a href="#build">Build the mosaic panel by panel ↓</a><a href="#integration">Compare 5 and 65 minutes ↓</a><a href="rosette/full.webp">Finished photograph ↗</a></div>
       </div>
       <figure id="viewer-mosaic">
         <div class="sky">
@@ -76,9 +77,35 @@
           <button id="next" aria-label="Next panel">→</button>
           <button id="all">Show all</button>
         </div>
-        <label><input type="checkbox" checked id="outlines"> Show panel outlines</label>
+        <label><input type="checkbox" checked id="outlines"> Show panel outlines and labels</label>
         <p class="legend">Gold marks the selected field. Some panels include extra exposures that landed slightly off center. Their outlines show where the camera actually pointed.</p>
-        <div class="jump"><a href="#compare">Compare nights ↑</a><a href="#assembly">Explore the exposure map ↓</a></div>
+        <div class="jump"><a href="#compare">Compare nights ↑</a><a href="#integration">See what more exposure time reveals ↓</a></div>
+      </div>
+    </section>
+    <section id="integration" aria-labelledby="integration-title">
+      <div class="stack-intro">
+        <p class="kicker">Panel P02 · Five minutes per exposure</p>
+        <h2 id="integration-title">From grain to detail</h2>
+        <p>Watch the fork in the dark dust lane near the center. As I align and average more exposures, the grain settles and the edges of the dark cloud become easier to follow.</p>
+      </div>
+      <figure class="stack-view">
+        <canvas id="dust" width="640" height="520" role="img" aria-label="A branching dust lane and stars in the Rosette Nebula"></canvas>
+        <figcaption id="stack-status" role="status">Loading exposures…</figcaption>
+      </figure>
+      <div class="stack-controls">
+        <div class="readout"><strong id="subs">1 of 13 subs</strong><span id="minutes">5 minutes</span></div>
+        <input type="range" min="1" max="13" value="1" id="depth" aria-label="Number of exposures averaged" disabled>
+        <div class="transport">
+          <button id="stack-play" disabled>▶ Play</button>
+          <button id="single" disabled>1 sub</button>
+          <button id="deep" disabled>13 subs</button>
+        </div>
+        <p class="legend">A sub is one exposure. Drag the slider to add them one at a time, or switch between the first exposure and the full stack.</p>
+        <details>
+          <summary>How I made this comparison</summary>
+          <p>I used the same 640 × 520 pixels of sky from 13 calibrated exposures, aligned by their stars. I matched the background and star brightness before averaging the frames in capture order. Each view shows the red channel in grayscale with the same brightness scale and no added noise reduction.</p>
+        </details>
+        <div class="jump"><a href="#build">Back to the panels ↑</a><a href="#assembly">Explore the exposure map ↓</a></div>
       </div>
     </section>
     <section id="assembly" aria-labelledby="how">
