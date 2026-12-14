@@ -49,6 +49,12 @@ input,select{width:100%;min-width:0;background:#101823;color:var(--text);border:
 .archive-collection h2{font-size:clamp(1.8rem,3vw,2.6rem);margin-bottom:28px}
 .card{text-align:left;padding:0;overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:6px}
 .card:hover{border-color:#7496bd}
+.rosette-tile{position:relative;display:grid;min-width:0}
+.rosette-tile .card{display:flex;flex-direction:column;width:100%}
+.rosette-tile .card img{object-fit:contain;background:#06090d}
+.rosette-tile>a{position:absolute;top:8px;right:8px;border:1px solid #a4ceff80;border-radius:5px;background:#091423ef;padding:10px;color:#cae4ff;font-size:.82rem;font-weight:600}
+.rosette-tile>a:hover,.rosette-tile>a:focus-visible{color:#091423;background:#c3dcfb}
+@media(max-width:650px){.rosette-tile>a{position:static;text-align:center;border-top:0;padding:12px 2px;font-size:.78rem}}
 .card img{display:block;width:100%;aspect-ratio:1.3;object-fit:cover;background:#06090d}
 .card-body{display:block;padding:16px 17px}
 .card strong{display:block;font-family:Georgia,serif;font-weight:400;font-size:1.45rem;margin:5px 0}

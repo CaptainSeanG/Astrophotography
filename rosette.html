@@ -5,9 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Building the Rosette Nebula mosaic · Sean Gallagher Astrophotography</title>
   <meta name="description" content="Slide between two and three nights of the Rosette Nebula and see how Sean Gallagher joined 101 five-minute exposures across 12 overlapping fields.">
-  <link rel="stylesheet" href="style.css?v=9">
-  <link rel="stylesheet" href="rosette/story.css">
+  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="rosette/story.css?v=2">
   <script defer src="rosette/compare.js"></script>
+  <script defer src="rosette/fields.js"></script>
+  <script defer src="rosette/build.js"></script>
   <!-- astronomy-favicons:start -->
   <link rel="icon" href="/Astrophotography/favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" type="image/png" sizes="16x16" href="/Astrophotography/favicon-16x16.png">
@@ -31,7 +33,7 @@
         <p class="lead">What did one more night reveal?</p>
         <p class="story">After two nights, a piece of the ring was still missing. On the third night I filled that gap and photographed a new row of sky above the nebula.</p>
         <p class="hint" id="guide">Drag the divider to the left. Watch the upper right as the missing arc appears. Black areas mark sky I hadn’t photographed.</p>
-        <div class="jump"><a href="#assembly">How I built the mosaic ↓</a><a href="rosette/framed.webp">Finished photograph ↗</a></div>
+        <div class="jump"><a href="#build">Build the mosaic panel by panel ↓</a><a href="rosette/full.webp">Finished photograph ↗</a></div>
       </div>
       <figure id="viewer-mosaic">
         <div class="sky">
@@ -48,6 +50,36 @@
         </div>
         <noscript><a href="rosette/two.webp">Two nights</a> · <a href="rosette/three.webp">Three nights</a></noscript>
       </figure>
+    </section>
+    <section id="build" aria-labelledby="build-title">
+      <div class="build-intro">
+        <p class="kicker">Interactive coverage map</p>
+        <h2 id="build-title">Panel by panel</h2>
+        <p>Press Play or select a field on the sky. Each step reveals one panel of the finished photograph in the order I first captured the fields.</p>
+      </div>
+      <figure class="board">
+        <svg id="field-map" viewBox="0 0 8501 11565" role="img" aria-label="Rosette mosaic with twelve overlapping camera fields, north up and east left">
+          <defs><clipPath id="exposed"></clipPath></defs>
+          <image href="rosette/three.webp" width="8501" height="11565" preserveAspectRatio="none" clip-path="url(#exposed)"/>
+          <g id="edges"></g>
+        </svg>
+        <div id="field-buttons" role="group" aria-label="Select a panel"></div>
+      </figure>
+      <div class="playback">
+        <div class="readout" aria-live="polite" aria-atomic="true">
+          <strong id="step-name"></strong><span id="step-time"></span>
+        </div>
+        <input id="progress" type="range" min="1" max="12" value="1" aria-label="Panels revealed">
+        <div class="transport">
+          <button id="play">▶ Play</button>
+          <button id="back" aria-label="Previous panel">←</button>
+          <button id="next" aria-label="Next panel">→</button>
+          <button id="all">Show all</button>
+        </div>
+        <label><input type="checkbox" checked id="outlines"> Show panel outlines</label>
+        <p class="legend">Gold marks the selected field. Some panels include extra exposures that landed slightly off center. Their outlines show where the camera actually pointed.</p>
+        <div class="jump"><a href="#compare">Compare nights ↑</a><a href="#assembly">Explore the exposure map ↓</a></div>
+      </div>
     </section>
     <section id="assembly" aria-labelledby="how">
       <div>

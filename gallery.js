@@ -3,7 +3,17 @@ const detail = byId('detail');
 const viewer = byId('viewer');
 const stage = byId('stage');
 const full = byId('full');
+// The library export tracks a single pointing. Use the standalone mosaic for this entry.
+const framedRosette = {
+  finished: '2026-12-14T09:53:56-07:00', width: 6991, height: 9913,
+  images: { thumb: 'rosette/thumb.webp', preview: 'rosette/framed.webp', full: 'rosette/full.webp' },
+  sha256: '83a063bd48d9f91fd57206b9f7dc42fe1a317935beed73fc69cef05426b80871',
+  equipment: 'ES127 · ASI533MC Pro', integrationSeconds: 30300, capturedHours: null,
+  filters: [{filter: 'L-eXtreme Pro', seconds: 30300, frames: 101}],
+  imageNote: 'Three nights · 12 panels · 8 h 25 min across the mosaic'
+};
 const photographs = galleryData.map(target => {
+  if (target.id === 'ngc2244') target = { ...target, ...framedRosette };
   const catalog = targetCatalog[target.id] ?? {};
   const aliases = [target.aliases, catalog.aliases].filter(Boolean).join(', ').split(', ');
   return { ...target, ...catalog, ...(targetDetails[target.id] ?? {}), libraryName: catalog.libraryName ?? target.name, aliases: [...new Set(aliases)].join(', ') };
@@ -74,10 +84,20 @@ function render() {
     copy.append(element('span', target.aliases, 'alias'), element('strong', target.name),
       element('span', target.subtype, 'meta'));
     card.append(image, copy);
+    if (target.id === 'ngc2244') {
+      const tile = element('div', '', 'rosette-tile');
+      tile.dataset.entry = target.id;
+      const link = element('a', 'Interactive mosaic →');
+      link.href = 'rosette.html#build';
+      link.setAttribute('aria-label', 'Watch the Rosette mosaic come together panel by panel');
+      tile.append(card, link);
+      return tile;
+    }
     return card;
   });
-  byId('photographs').replaceChildren(...cards.filter(card => targets.get(card.dataset.target).collection !== 'archive'));
-  byId('archive-photographs').replaceChildren(...cards.filter(card => targets.get(card.dataset.target).collection === 'archive'));
+  const archived = card => targets.get(card.dataset.entry || card.dataset.target).collection === 'archive';
+  byId('photographs').replaceChildren(...cards.filter(card => !archived(card)));
+  byId('archive-photographs').replaceChildren(...cards.filter(archived));
 }
 
 function openDetail(target) {
