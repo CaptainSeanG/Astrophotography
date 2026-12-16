@@ -94,6 +94,42 @@ footer{justify-content:space-between}
 #subs{color:#ffcd81}
 #depth{padding:0;margin:5px 0 10px;height:40px;accent-color:#ffcd81;cursor:pointer}
 #stack-play{background:#b6d8ff;color:#091423;font-weight:650}
+#closeups{display:grid;grid-template-columns:1fr 1.9fr;gap:6%;align-items:center;padding:54px 0;border-top:1px solid var(--line)}
+#closeups .sky{aspect-ratio:1280/900;--pos:50%}
+#closeups .earlier img{inset:0;width:100%;height:100%}
+#closeups figure{min-width:0;width:100%;margin:auto}
+#closeups figcaption{max-width:none}
+#closeups .fields{display:flex;gap:6px;margin-bottom:12px}
+.fields button{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:5px;min-height:44px;padding:4px;font-size:.9rem}
+.fields button:hover{border-color:var(--blue)}
+.fields [aria-pressed=true]{background:#ffcd81;color:#0b1018;font-weight:650}
+.finder{display:flex;align-items:center;gap:18px;margin-top:24px}
+.finder svg{flex:none;width:32%;max-width:130px;background:#070a10}
+.finder strong{color:#ffcd81;display:block;margin-bottom:6px}
+#field-time{font-size:1.12rem;font-variant-numeric:tabular-nums}
+#field-note{font-size:.92rem;margin:8px 0 0}
+.loading{position:absolute;inset:0;display:grid;place-items:center;background:#07121bc9;text-align:center;padding:16px}
+#closeups.whole .sky{aspect-ratio:8494/13579}
+#closeups.whole figure{max-width:min(100%,max(330px,43svh))}
+#closeups.whole .finder svg{display:none}
+#closeups.expanded{display:block;padding-block:12px}
+#closeups.expanded figure{max-width:none}
+#closeups.expanded .fields{display:none}
+#closeups.expanded .choices{position:sticky;bottom:0;top:auto}
+@media(max-width:950px){
+ #closeups{grid-template-columns:1fr;gap:16px;padding:30px 0}
+ #closeups .intro{width:100%;font-size:.95rem}
+ #closeups .intro>p{max-width:none;margin-bottom:10px}
+ .finder{margin:0;gap:12px}
+ .finder svg{width:64px}
+ #field-note{margin-top:3px;font-size:.85rem}
+ .finder strong,#field-time{display:inline;font-size:.93rem}
+ .finder strong{margin-right:10px}
+ .fields button{font-size:.8rem;padding:1px}
+ #closeups.expanded .sky{aspect-ratio:1/1}
+ #closeups.expanded:not(.whole) .sky img{object-fit:cover;object-position:center;transform:scale(1.6)}
+ #closeups.expanded.whole .sky{aspect-ratio:8494/13579}
+}
 .stack-controls .legend{margin:16px 0}
 .stack-controls details{margin-bottom:24px;font-size:.93rem}
 .stack-controls summary{color:var(--blue);cursor:pointer}

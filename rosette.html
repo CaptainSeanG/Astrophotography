@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Building the Rosette Nebula mosaic · Sean Gallagher Astrophotography</title>
-  <meta name="description" content="Slide between two and three nights of the Rosette Nebula and see how Sean Gallagher joined 101 five-minute exposures across 12 overlapping fields.">
+  <meta name="description" content="Build Sean Gallagher’s Rosette Nebula mosaic panel by panel, then compare four close-ups to see how a fifth night of photography brought out faint detail.">
   <link rel="stylesheet" href="style.css?v=10">
-  <link rel="stylesheet" href="rosette/story.css?v=3">
-  <script defer src="rosette/compare.js"></script>
+  <link rel="stylesheet" href="rosette/story.css?v=4">
+  <script defer src="rosette/compare.js?v=2"></script>
   <script defer src="rosette/fields.js"></script>
   <script defer src="rosette/build.js?v=2"></script>
   <script defer src="rosette/stack.js"></script>
@@ -29,12 +29,12 @@
   <main class="wrap">
     <section id="compare" aria-labelledby="title">
       <div class="intro">
-        <p class="kicker">December 11–14, 2026</p>
+        <p class="kicker">December 11–16, 2026 · Five nights</p>
         <h1 id="title">The Rosette <em>Nebula</em></h1>
         <p class="lead">What did one more night reveal?</p>
         <p class="story">After two nights, a piece of the ring was still missing. On the third night I filled that gap and photographed a new row of sky above the nebula.</p>
         <p class="hint" id="guide">Drag the divider to the left. Watch the upper right as the missing arc appears. Black areas mark sky I hadn’t photographed.</p>
-        <div class="jump"><a href="#build">Build the mosaic panel by panel ↓</a><a href="#integration">Compare 5 and 65 minutes ↓</a><a href="rosette/full.webp">Finished photograph ↗</a></div>
+        <div class="jump"><a href="#closeups">See night five up close ↓</a><a href="#build">Build the mosaic panel by panel ↓</a><a href="#integration">Compare 5 and 65 minutes ↓</a><a href="rosette/night-five/full-16.jpg">Five-night mosaic ↗</a></div>
       </div>
       <figure id="viewer-mosaic">
         <div class="sky">
@@ -52,9 +52,50 @@
         <noscript><a href="rosette/two.webp">Two nights</a> · <a href="rosette/three.webp">Three nights</a></noscript>
       </figure>
     </section>
+    <section id="closeups" aria-labelledby="closeup-title">
+      <div class="intro">
+        <p class="kicker">Night five · 39 more exposures</p>
+        <h2 id="closeup-title">Look between the stars</h2>
+        <p>From a distance the two mosaics look much the same. Up close, watch the grain in the dark sky settle as you drag the divider left.</p>
+        <div class="finder">
+          <svg viewBox="0 0 8501 11565" aria-hidden="true">
+            <image href="rosette/three.webp" width="8501" height="11565" preserveAspectRatio="none"/>
+            <rect width="1280" height="900" x="3612" y="9301" fill="none" stroke="#ffcd81" stroke-width="115"/>
+          </svg>
+          <div aria-live="polite" aria-atomic="true">
+            <strong id="field-name">P08 · South</strong>
+            <span id="field-time">35 → 110 minutes</span>
+            <p id="field-note">I added 15 five-minute exposures here, more than tripling the time spent on this patch of sky.</p>
+          </div>
+        </div>
+      </div>
+      <figure>
+        <div class="fields" role="group" aria-label="Select a close-up or the full mosaic">
+          <button data-field="P08" aria-pressed="true">P08</button>
+          <button data-field="P01" aria-pressed="false">P01</button>
+          <button data-field="P11" aria-pressed="false">P11</button>
+          <button data-field="P09" aria-pressed="false">P09</button>
+          <button data-field="full" aria-pressed="false">Full sky</button>
+        </div>
+        <div class="sky">
+          <img loading="lazy" src="rosette/night-five/P08-16.jpg" alt="P08 after five nights" draggable="false">
+          <div class="earlier"><img loading="lazy" src="rosette/night-five/P08-15.jpg" alt="P08 after four nights" draggable="false"></div>
+          <div class="divider" aria-hidden="true"><span>‹ ›</span></div>
+          <input type="range" min="0" max="100" value="50" step=".1" aria-label="Four-night image visible" aria-describedby="field-time">
+          <span class="loading" role="status" hidden></span>
+        </div>
+        <div class="choices">
+          <button data-pos="100">Dec 15<small>35 min</small></button>
+          <button data-pos="50">Split</button>
+          <button data-pos="0">Dec 16<small>110 min</small></button>
+          <button class="resize" aria-pressed="false">Enlarge</button>
+        </div>
+        <figcaption>Each close-up shows the same 1,280 × 900 pixels from both nights. Times are for the selected field. Full sky shows the total time across the mosaic.</figcaption>
+      </figure>
+    </section>
     <section id="build" aria-labelledby="build-title">
       <div class="build-intro">
-        <p class="kicker">Interactive coverage map</p>
+        <p class="kicker">First three nights · Interactive coverage map</p>
         <h2 id="build-title">Panel by panel</h2>
         <p>Press Play or select a field on the sky. Each step reveals one panel of the finished photograph in the order I first captured the fields.</p>
       </div>
@@ -79,7 +120,7 @@
         </div>
         <label><input type="checkbox" checked id="outlines"> Show panel outlines and labels</label>
         <p class="legend">Gold marks the selected field. Some panels include extra exposures that landed slightly off center. Their outlines show where the camera actually pointed.</p>
-        <div class="jump"><a href="#compare">Compare nights ↑</a><a href="#integration">See what more exposure time reveals ↓</a></div>
+        <div class="jump"><a href="#closeups">Inspect the fifth night ↑</a><a href="#integration">See what more exposure time reveals ↓</a></div>
       </div>
     </section>
     <section id="integration" aria-labelledby="integration-title">
@@ -110,7 +151,7 @@
     </section>
     <section id="assembly" aria-labelledby="how">
       <div>
-        <p class="kicker">101 exposures · 12 panels · 8h 25m</p>
+        <p class="kicker">First three nights · 101 exposures · 8h 25m</p>
         <h2 id="how">How the pieces fit</h2>
         <h3>Photograph a patch of sky</h3>
         <p>Through my ES127 refractor, the Rosette spills well beyond the camera frame. I moved the telescope between overlapping patches, called panels. Each five-minute exposure recorded just one patch. The third night added 30 exposures to the first 71.</p>
