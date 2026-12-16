@@ -4,13 +4,17 @@ const viewer = byId('viewer');
 const stage = byId('stage');
 const full = byId('full');
 // The library export tracks a single pointing. Use the standalone mosaic for this entry.
+const rosetteFrames = 183;
+const rosetteSeconds = rosetteFrames * 300;
+const rosetteTime = Math.floor(rosetteSeconds / 3600) + ' h ' + (rosetteSeconds % 3600) / 60 + ' min';
+const rosetteSummary = rosetteFrames + ' exposures · ' + rosetteTime;
 const framedRosette = {
-  finished: '2026-12-14T09:53:56-07:00', width: 6991, height: 9913,
-  images: { thumb: 'rosette/thumb.webp', preview: 'rosette/framed.webp', full: 'rosette/full.webp' },
-  sha256: '83a063bd48d9f91fd57206b9f7dc42fe1a317935beed73fc69cef05426b80871',
-  equipment: 'ES127 · ASI533MC Pro', integrationSeconds: 30300, capturedHours: null,
-  filters: [{filter: 'L-eXtreme Pro', seconds: 30300, frames: 101}],
-  imageNote: 'Three nights · 12 panels · 8 h 25 min across the mosaic'
+  finished: '2026-12-16T07:50:43-07:00', width: 7343, height: 10040,
+  images: { thumb: 'rosette/thumb.webp?v=183', preview: 'rosette/framed.webp?v=183', full: 'rosette/full.webp?v=183' },
+  sha256: '0ad498ade6acaf81ccae097391bdcb58aadeb004e6bf41156d9f94d4fab2cb4f',
+  equipment: 'ES127 · ASI533MC Pro', integrationSeconds: rosetteSeconds, capturedHours: null,
+  filters: [{filter: 'L-eXtreme Pro', seconds: rosetteSeconds, frames: rosetteFrames}],
+  imageNote: 'Five nights · 12 panels · ' + rosetteSummary + ' across the mosaic'
 };
 const photographs = galleryData.map(target => {
   if (target.id === 'ngc2244') target = { ...target, ...framedRosette };
@@ -85,6 +89,10 @@ function render() {
       element('span', target.subtype, 'meta'));
     card.append(image, copy);
     if (target.id === 'ngc2244') {
+      const summary = element('span', rosetteSummary, 'meta');
+      summary.style.display = 'block';
+      summary.style.textWrap = 'balance';
+      copy.append(summary);
       const tile = element('div', '', 'rosette-tile');
       tile.dataset.entry = target.id;
       const link = element('a', 'Interactive mosaic →');
