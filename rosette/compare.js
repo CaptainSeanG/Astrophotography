@@ -43,10 +43,11 @@ function comparison(panel, before, after) {
   return reveal;
 }
 
-comparison(document.querySelector('#compare'), 'two nights', 'three nights');
+if(document.querySelector('#compare')) comparison(document.querySelector('#compare'), 'two nights', 'three nights');
 
 (() => {
   const panel = document.querySelector('#closeups');
+  if (!panel) return;
   const reveal = comparison(panel, 'four nights', 'five nights');
   // Centers projected onto the three-night finder image using its Dec14 WCS.
   const views = {

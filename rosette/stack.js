@@ -47,7 +47,7 @@
     for (const control of [play, range, get('single'), get('deep')]) control.disabled = false;
   };
   function load() {
-    frames.src = 'rosette/stack.png';
+    frames.src = canvas.dataset.series || 'rosette/stack.png';
   }
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => {

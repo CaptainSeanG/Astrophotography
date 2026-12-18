@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Triangulum Galaxy · M33 · Sean Gallagher Astrophotography</title>
+  <meta name="description" content="Assemble four overlapping telescope fields and explore the star-forming regions in M33.">
+  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="rosette/story.css?v=4">
+  <script defer src="rosette/compare.js?v=3"></script>
+  <script defer src="triangulum/fields.js"></script>
+  <script defer src="rosette/build.js?v=3"></script>
+  <script defer src="rosette/stack.js?v=2"></script>
+  <!-- astronomy-favicons:start -->
+  <link rel="icon" href="/Astrophotography/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="16x16" href="/Astrophotography/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/Astrophotography/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/Astrophotography/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/Astrophotography/favicon-192x192.png">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/Astrophotography/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/Astrophotography/apple-touch-icon.png">
+  <!-- astronomy-favicons:end -->
+<link rel="stylesheet" href="rosette/projects.css?v=1">
+<script defer src="rosette/projects.js?v=1"></script>
+</head>
+<body>
+  <header class="top"><div class="wrap nav">
+    <a class="brand" href="index.html"><span aria-hidden="true">✦</span> Sean Gallagher <small>Astrophotography</small></a>
+    <nav aria-label="Main navigation"><a href="index.html#gallery">Gallery</a><a href="equipment.html">Equipment</a><a href="index.html#about">About</a></nav>
+  </div></header>
+  <main class="wrap">
+    <section class="project" id="latest"><div class="intro">
+ <p class="kicker">M33 · December 17, 2026 · Night one</p>
+ <h1>The Triangulum <em>Galaxy</em></h1>
+ <p class="lead">Four fields, one spiral galaxy</p>
+ <p class="stamp">26 exposures · 2 h 10 min · L-eXtreme Pro</p>
+ <p>Look just above and to the left of the bright center. That little pink cloud is one of the places where new stars are forming. I photographed the galaxy through a filter that isolates light from glowing gas.</p>
+ <div class="jump"><a href="#build">Build the mosaic ↓</a><a href="#integration">Stack seven exposures ↓</a><a href="#hydrogen">Compare filters ↓</a><a href="rosette.html">Explore the Rosette →</a></div></div>
+ <figure><a href="triangulum/native.jpg"><img width="6448" height="6386" style="height:auto" src="triangulum/M33.jpg" alt="M33 in dual-band light with pink knots tracing its spiral arms"></a>
+ <div class="choices"><button id="open-native">Explore at full resolution ↗</button></div>
+ <figcaption>6,448 × 6,386 pixels · North is up. The black corners are outside my camera fields.</figcaption></figure></section>
+ <dialog id="native" aria-label="Full-resolution M33"><div class="choices"><button data-fit>Fit</button><button data-in>Zoom +</button><button data-pixel>1:1</button><button data-close>Close ×</button></div><div class="viewport" tabindex="0"><img data-src="triangulum/native.jpg" alt="The full four-panel image, drag or scroll to pan"></div></dialog><section id="build" aria-labelledby="build-title">
+      <div class="build-intro">
+        <p class="kicker">Night one · Interactive coverage map</p>
+        <h2 id="build-title">Panel by panel</h2>
+        <p>Press Play or select a field on the sky. Each step reveals one panel of the finished photograph in the order I first captured the fields.</p>
+      </div>
+      <figure class="board" style="aspect-ratio:6448/6386">
+        <svg id="field-map" viewBox="0 0 6448 6386" role="img" aria-label="M33 mosaic with four overlapping camera fields, north up and east left">
+          <defs><clipPath id="exposed"></clipPath></defs>
+          <image href="triangulum/M33.jpg" width="6448" height="6386" preserveAspectRatio="none" clip-path="url(#exposed)"/>
+          <g id="edges"></g>
+        </svg>
+        <div id="field-buttons" role="group" aria-label="Select a panel"></div>
+      </figure>
+      <div class="playback">
+        <div class="readout" aria-live="polite" aria-atomic="true">
+          <strong id="step-name"></strong><span id="step-time"></span>
+        </div>
+        <input id="progress" type="range" min="1" max="4" value="1" aria-label="Panels revealed">
+        <div class="transport">
+          <button id="play">▶ Play</button>
+          <button id="back" aria-label="Previous panel">←</button>
+          <button id="next" aria-label="Next panel">→</button>
+          <button id="all">Show all</button>
+        </div>
+        <label><input type="checkbox" checked id="outlines"> Show panel outlines and labels</label>
+        <p class="legend">Gold marks the selected field. The outlines follow the measured camera rotation. Black corners lie outside my exposures.</p>
+        <div class="jump"><a href="#latest">View the photograph ↑</a><a href="#integration">See what more exposure time reveals ↓</a></div>
+      </div>
+    </section>
+    <section id="integration" aria-labelledby="integration-title">
+      <div class="stack-intro">
+        <p class="kicker">Panel P02 · Five minutes per exposure</p>
+        <h2 id="integration-title">From grain to detail</h2>
+        <p>Look near the upper edge of the image. As you average seven exposures of the same patch, small clouds and stars become easier to distinguish from the grain.</p>
+      </div>
+      <figure class="stack-view">
+        <canvas id="dust" data-series="triangulum/stack.png" width="640" height="520" role="img" aria-label="M33 through the red channel of seven registered dual-band images"></canvas>
+        <figcaption id="stack-status" role="status">Loading exposures…</figcaption>
+      </figure>
+      <div class="stack-controls">
+        <div class="readout"><strong id="subs">1 of 7 subs</strong><span id="minutes">5 minutes</span></div>
+        <input type="range" min="1" max="7" value="1" id="depth" aria-label="Number of exposures averaged" disabled>
+        <div class="transport">
+          <button id="stack-play" disabled>▶ Play</button>
+          <button id="single" disabled>1 sub</button>
+          <button id="deep" disabled>7 subs</button>
+        </div>
+        <p class="legend">A sub is one exposure. Drag the slider to add them one at a time, or switch between the first exposure and the full stack.</p>
+        <details>
+          <summary>How I made this comparison</summary>
+          <p>I used the same 640 × 520 pixels of sky from 7 calibrated exposures, aligned by their stars. I matched the background and star brightness before averaging the frames in capture order. Each view shows the red channel in grayscale with the same brightness scale and no added noise reduction.</p>
+        </details>
+        <div class="jump"><a href="#build">Back to the panels ↑</a><a href="#assembly">Explore the exposure map ↓</a></div>
+      </div>
+    </section>
+    <section class="project" id="hydrogen" data-pair="Broadband|Enhanced"><div class="intro"><p class="kicker">Two filters · The same 2,408 × 2,408 pixels</p><h2>Where hydrogen glows</h2><p>The October image records the colors of the stars. I used its red channel to estimate how much starlight to subtract from December’s dual-band signal. Drag left to see the remaining red emission added to the broadband photo.</p><p class="hint">This experiment uses only the central area I photographed through both filters. The red signal is an estimate of Hα and can include other emission lines and stellar residuals.</p></div><figure><div class="sky"><img src="triangulum/Enhanced.jpg" alt="Shared central field after" draggable="false"><div class="earlier"><img src="triangulum/Broadband.jpg" alt="Shared central field before" draggable="false"></div><div class="divider" aria-hidden="true"><span>‹ ›</span></div><input type="range" min="0" max="100" step=".1" value="50" aria-label="Broadband visible"></div><div class="choices"><button data-pos="100">Broadband</button><button data-pos="50">Split</button><button data-pos="0">Hα added</button><button class="resize" aria-pressed="false">Enlarge</button></div><figcaption>October 7 broadband · 45 min. December 17 dual-band time varies across this crop.</figcaption></figure></section>
+ <section id="assembly"><div><p class="kicker">Acquisition history</p><h2>One night, four panels</h2>
+ <p>On December 17 I started in the north and moved south after the meridian flip. Shared stars let me align the camera fields and blend their edges. Neighboring fields share 14.6–18.2% of their area.</p>
+ <h3>December 17 · Night 1 · 2 h 10 min cumulative</h3><p>P01 received 25 minutes. P02, P03 and P04 received 35 minutes each. I masked several trails in one P04 exposure and used the other frames along those strips.</p>
+ <h3>Earlier views of the center · 3 h 54 min</h3><p>The archive includes 39 frames from October 2021 with an unknown filter and nine broadband frames from October 2026. I keep their time separate from the four-panel total.</p>
+ <h3>The baseline for the next night</h3><p>This is my first full mosaic of M33. Future night comparisons will follow the same patches as the exposure time grows.</p></div>
+ <figure><a href="triangulum/Coverage.png"><img loading="lazy" src="triangulum/Coverage.png" alt="Four numbered panels and a map of exposure time across M33"></a><figcaption>Open the map to see where the fields overlap. The center received light from all four pointings.</figcaption></figure></section><footer><a href="#latest">↑ Back to the photograph</a><a href="rosette.html">Rosette mosaic →</a><a href="index.html#gallery">Gallery →</a></footer></main></body></html>

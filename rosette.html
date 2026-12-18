@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Building the Rosette Nebula mosaic · Sean Gallagher Astrophotography</title>
-  <meta name="description" content="Build Sean Gallagher’s Rosette Nebula mosaic panel by panel, then compare four close-ups to see how a fifth night of photography brought out faint detail.">
+  <title>The Rosette Nebula mosaic · Sean Gallagher Astrophotography</title>
+  <meta name="description" content="Compare seven nights of imaging, assemble fourteen camera fields and explore a 21-hour Rosette Nebula mosaic.">
   <link rel="stylesheet" href="style.css?v=10">
   <link rel="stylesheet" href="rosette/story.css?v=4">
-  <script defer src="rosette/compare.js?v=2"></script>
-  <script defer src="rosette/fields.js"></script>
-  <script defer src="rosette/build.js?v=2"></script>
-  <script defer src="rosette/stack.js"></script>
+  <script defer src="rosette/compare.js?v=3"></script>
+  <script defer src="rosette/night-seven/fields.js"></script>
+  <script defer src="rosette/build.js?v=3"></script>
+  <script defer src="rosette/stack.js?v=2"></script>
   <!-- astronomy-favicons:start -->
   <link rel="icon" href="/Astrophotography/favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" type="image/png" sizes="16x16" href="/Astrophotography/favicon-16x16.png">
@@ -20,6 +20,8 @@
   <link rel="icon" type="image/svg+xml" sizes="any" href="/Astrophotography/favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="/Astrophotography/apple-touch-icon.png">
   <!-- astronomy-favicons:end -->
+<link rel="stylesheet" href="rosette/projects.css?v=1">
+<script defer src="rosette/projects.js?v=1"></script>
 </head>
 <body>
   <header class="top"><div class="wrap nav">
@@ -27,10 +29,47 @@
     <nav aria-label="Main navigation"><a href="index.html#gallery">Gallery</a><a href="equipment.html">Equipment</a><a href="index.html#about">About</a></nav>
   </div></header>
   <main class="wrap">
-    <section id="compare" aria-labelledby="title">
+
+ <section class="project" id="latest"><div class="intro"><p class="kicker">December 11–18, 2026 · Seven nights</p><h1>The Rosette <em>Nebula</em></h1>
+ <p class="lead">What changed on the eastern edge?</p><p class="stamp">14 panels · 254 exposures · 21 h 10 min</p>
+ <p>On the sixth night I added the two fields on the left. The next night I more than doubled the time on the lower one, P14. Try its close-up to see how the grain settles between the stars.</p>
+ <div class="jump"><a href="#seven">Compare nights six and seven ↓</a><a href="#build">Build all 14 panels ↓</a><a href="#compare">Revisit the missing arc ↓</a><a href="#closeups">Night five ↓</a><a href="#six">Night six ↓</a><a href="#integration">Stack exposures ↓</a><a href="triangulum.html">Explore Triangulum →</a></div></div>
+ <figure style="max-width: min(100%,60vh);margin:auto"><a href="rosette/full.webp?v=254"><img src="rosette/framed.webp?v=254" alt="The framed seven-night Rosette Nebula in hydrogen and oxygen light"></a><figcaption>Open the <a href="rosette/full.webp?v=254">full-resolution portrait ↗</a> or see the <a href="rosette/night-seven/full-18.jpg">entire footprint ↗</a>.</figcaption></figure></section><section id="seven" class="project" data-pair="17|18" data-folder="rosette/night-seven" data-old-width="100.0%" data-old-height="100.0%" data-old-left="0.0%" data-old-top="0.0%"><div class="intro"><p class="kicker">Night seven · December 18</p><h2>A quieter sky</h2><p>I added 34 exposures across five fields. The two eastern panels now have 65 and 75 minutes of light. I also refined the background across that edge, so you may see changes in color as well as grain.</p><p class="hint">Select a field and drag left to reveal the later image. Switch to Full sky to see where the new data fit.</p></div>
+  <figure><div class="fields"><button data-patch="P14|30|75" aria-pressed="true">P14</button><button data-patch="P13|35|65" aria-pressed="false">P13</button><button data-patch="P06|70|100" aria-pressed="false">P06</button><button data-patch="P10|70|95" aria-pressed="false">P10</button><button data-patch="P12|65|105" aria-pressed="false">P12</button><button data-patch="full|18h 20m|21h 10m" aria-pressed="false">Full sky</button></div><div class="sky" style="aspect-ratio:1280/900"><img src="rosette/night-seven/P14-18.jpg" alt="P14 after" draggable="false"><div class="earlier"><img src="rosette/night-seven/P14-17.jpg" alt="P14 before" draggable="false"></div><div class="divider" aria-hidden="true"><span>‹ ›</span></div><input type="range" min="0" max="100" step=".1" value="50" aria-label="Dec 17 visible"></div><div class="choices"><button data-pos="100">Dec 17</button><button data-pos="50">Split</button><button data-pos="0">Dec 18</button><button class="resize" aria-pressed="false">Enlarge</button></div><figcaption aria-live="polite">P14 · 30 → 75 min at field center. Same 1,280 × 900 pixels on both dates.</figcaption></figure></section><section id="build" aria-labelledby="build-title">
+      <div class="build-intro">
+        <p class="kicker">Seven nights · Interactive coverage map</p>
+        <h2 id="build-title">Panel by panel</h2>
+        <p>Press Play or select a field on the sky. Each step reveals one panel of the finished photograph in the order I first captured the fields.</p>
+      </div>
+      <figure class="board" style="aspect-ratio:10942/13579">
+        <svg id="field-map" viewBox="0 0 10942 13579" role="img" aria-label="Rosette mosaic with fourteen overlapping camera fields, north up and east left">
+          <defs><clipPath id="exposed"></clipPath></defs>
+          <image href="rosette/night-seven/full-18.jpg" width="10942" height="13579" preserveAspectRatio="none" clip-path="url(#exposed)"/>
+          <g id="edges"></g>
+        </svg>
+        <div id="field-buttons" role="group" aria-label="Select a panel"></div>
+      </figure>
+      <div class="playback">
+        <div class="readout" aria-live="polite" aria-atomic="true">
+          <strong id="step-name"></strong><span id="step-time"></span>
+        </div>
+        <input id="progress" type="range" min="1" max="14" value="1" aria-label="Panels revealed">
+        <div class="transport">
+          <button id="play">▶ Play</button>
+          <button id="back" aria-label="Previous panel">←</button>
+          <button id="next" aria-label="Next panel">→</button>
+          <button id="all">Show all</button>
+        </div>
+        <label><input type="checkbox" checked id="outlines"> Show panel outlines and labels</label>
+        <p class="legend">Gold marks the selected field. The northern offset is included with P11. Its two exposures add 10 minutes outside the main P11 field. Their outlines show where the camera actually pointed.</p>
+        <div class="jump"><a href="#latest">View the photograph ↑</a><a href="#integration">See what more exposure time reveals ↓</a></div>
+      </div>
+    </section>
+    <section id="six" class="project" data-pair="16|17" data-folder="rosette/night-six" data-old-width="77.62749040394809%" data-old-height="100.0%" data-old-left="22.37250959605191%" data-old-top="0.0%"><div class="intro"><p class="kicker">Night six · December 17</p><h2>More sky to the east</h2><p>Two new panels extended the left edge of the photograph. On P13 and P14 the old boundary cuts across the close-up. Black means I had no data there yet. Four older fields each gained 30 minutes.</p><p class="hint">Select a field and drag left to reveal the later image. Switch to Full sky to see where the new data fit.</p></div>
+  <figure><div class="fields"><button data-patch="P13|0|35" aria-pressed="true">P13</button><button data-patch="P14|0|30" aria-pressed="false">P14</button><button data-patch="P02|65|95" aria-pressed="false">P02</button><button data-patch="P03|65|95" aria-pressed="false">P03</button><button data-patch="P04|65|95" aria-pressed="false">P04</button><button data-patch="P07|60|90" aria-pressed="false">P07</button><button data-patch="full|15h 15m|18h 20m" aria-pressed="false">Full sky</button></div><div class="sky" style="aspect-ratio:1280/900"><img src="rosette/night-six/P13-17.jpg" alt="P13 after" draggable="false"><div class="earlier"><img src="rosette/night-six/P13-16.jpg" alt="P13 before" draggable="false"></div><div class="divider" aria-hidden="true"><span>‹ ›</span></div><input type="range" min="0" max="100" step=".1" value="50" aria-label="Dec 16 visible"></div><div class="choices"><button data-pos="100">Dec 16</button><button data-pos="50">Split</button><button data-pos="0">Dec 17</button><button class="resize" aria-pressed="false">Enlarge</button></div><figcaption aria-live="polite">P13 · 0 → 35 min at field center. Same 1,280 × 900 pixels on both dates.</figcaption></figure></section><section id="compare" aria-labelledby="title">
       <div class="intro">
-        <p class="kicker">December 11–16, 2026 · Five nights</p>
-        <h1 id="title">The Rosette <em>Nebula</em></h1>
+        <p class="kicker">The first three nights · December 11–14, 2026</p>
+        <h2 id="title">Filling in the missing arc</h2>
         <p class="lead">What did one more night reveal?</p>
         <p class="story">After two nights, a piece of the ring was still missing. On the third night I filled that gap and photographed a new row of sky above the nebula.</p>
         <p class="hint" id="guide">Drag the divider to the left. Watch the upper right as the missing arc appears. Black areas mark sky I hadn’t photographed.</p>
@@ -93,36 +132,6 @@
         <figcaption>Each close-up shows the same 1,280 × 900 pixels from both nights. Times are for the selected field. Full sky shows the total time across the mosaic.</figcaption>
       </figure>
     </section>
-    <section id="build" aria-labelledby="build-title">
-      <div class="build-intro">
-        <p class="kicker">First three nights · Interactive coverage map</p>
-        <h2 id="build-title">Panel by panel</h2>
-        <p>Press Play or select a field on the sky. Each step reveals one panel of the finished photograph in the order I first captured the fields.</p>
-      </div>
-      <figure class="board">
-        <svg id="field-map" viewBox="0 0 8501 11565" role="img" aria-label="Rosette mosaic with twelve overlapping camera fields, north up and east left">
-          <defs><clipPath id="exposed"></clipPath></defs>
-          <image href="rosette/three.webp" width="8501" height="11565" preserveAspectRatio="none" clip-path="url(#exposed)"/>
-          <g id="edges"></g>
-        </svg>
-        <div id="field-buttons" role="group" aria-label="Select a panel"></div>
-      </figure>
-      <div class="playback">
-        <div class="readout" aria-live="polite" aria-atomic="true">
-          <strong id="step-name"></strong><span id="step-time"></span>
-        </div>
-        <input id="progress" type="range" min="1" max="12" value="1" aria-label="Panels revealed">
-        <div class="transport">
-          <button id="play">▶ Play</button>
-          <button id="back" aria-label="Previous panel">←</button>
-          <button id="next" aria-label="Next panel">→</button>
-          <button id="all">Show all</button>
-        </div>
-        <label><input type="checkbox" checked id="outlines"> Show panel outlines and labels</label>
-        <p class="legend">Gold marks the selected field. Some panels include extra exposures that landed slightly off center. Their outlines show where the camera actually pointed.</p>
-        <div class="jump"><a href="#closeups">Inspect the fifth night ↑</a><a href="#integration">See what more exposure time reveals ↓</a></div>
-      </div>
-    </section>
     <section id="integration" aria-labelledby="integration-title">
       <div class="stack-intro">
         <p class="kicker">Panel P02 · Five minutes per exposure</p>
@@ -149,7 +158,10 @@
         <div class="jump"><a href="#build">Back to the panels ↑</a><a href="#assembly">Explore the exposure map ↓</a></div>
       </div>
     </section>
-    <section id="assembly" aria-labelledby="how">
+
+ <section class="project"><div><p class="kicker">Seven nights · Integration map</p><h2>Where the time went</h2><p>The 21 hours and 10 minutes are spread over the photograph. Two frames from an earlier night point north of P11. I kept them in their true positions and counted their ten minutes once.</p>
+ <dl class="history"><dt>Dec 12 · 38 frames</dt><dd>3 h 10 min</dd><dt>Dec 13 · 71</dt><dd>5 h 55 min</dd><dt>Dec 14 · 101</dt><dd>8 h 25 min</dd><dt>Dec 15 · 144</dt><dd>12 h</dd><dt>Dec 16 · 183</dt><dd>15 h 15 min</dd><dt>Dec 17 · 220</dt><dd>18 h 20 min</dd><dt>Dec 18 · 254</dt><dd>21 h 10 min</dd></dl></div>
+ <figure><a href="rosette/night-seven/Coverage.png"><img loading="lazy" src="rosette/night-seven/Coverage.png" alt="Seven nights of measured coverage and integration time"></a><figcaption>Gold outlines mark fields that received more time on night seven.</figcaption></figure></section><section id="assembly" aria-labelledby="how">
       <div>
         <p class="kicker">First three nights · 101 exposures · 8h 25m</p>
         <h2 id="how">How the pieces fit</h2>
@@ -167,7 +179,4 @@
         <figcaption>Follow the gold outlines to find the third night’s new fields. The pale strips on the right collected light from more than one panel. The full 8 hours and 25 minutes are spread across the sky. P12 received just 10 minutes. <a href="rosette/coverage.webp">Enlarge map ↗</a></figcaption>
       </figure>
     </section>
-    <footer><a href="#compare">↑ Back to the comparison</a><a href="index.html#gallery">Explore the gallery →</a></footer>
-  </main>
-</body>
-</html>
+    <footer><a href="#latest">↑ Back to the photograph</a><a href="triangulum.html">Triangulum mosaic →</a><a href="index.html#gallery">Gallery →</a></footer></main></body></html>

@@ -31,8 +31,8 @@
     button.textContent = label;
     button.setAttribute('aria-label', 'Reveal through ' + label);
     const center = axis => outlines[0].reduce((sum, p) => sum + p[axis], 0) / outlines[0].length;
-    button.style.left = 100 * center(0) / 8501 + '%';
-    button.style.top = 100 * center(1) / 11565 + '%';
+    button.style.left = 100 * center(0) / get('field-map').viewBox.baseVal.width + '%';
+    button.style.top = 100 * center(1) / get('field-map').viewBox.baseVal.height + '%';
     button.onclick = () => show(index + 1);
     get('field-buttons').append(button);
     const polygons = outlines.map(points => {

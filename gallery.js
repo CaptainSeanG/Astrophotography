@@ -4,17 +4,17 @@ const viewer = byId('viewer');
 const stage = byId('stage');
 const full = byId('full');
 // The library export tracks a single pointing. Use the standalone mosaic for this entry.
-const rosetteFrames = 183;
+const rosetteFrames = 254;
 const rosetteSeconds = rosetteFrames * 300;
 const rosetteTime = Math.floor(rosetteSeconds / 3600) + ' h ' + (rosetteSeconds % 3600) / 60 + ' min';
 const rosetteSummary = rosetteFrames + ' exposures · ' + rosetteTime;
 const framedRosette = {
-  finished: '2026-12-16T07:50:43-07:00', width: 7343, height: 10040,
-  images: { thumb: 'rosette/thumb.webp?v=183', preview: 'rosette/framed.webp?v=183', full: 'rosette/full.webp?v=183' },
-  sha256: '0ad498ade6acaf81ccae097391bdcb58aadeb004e6bf41156d9f94d4fab2cb4f',
+  finished: '2026-12-18T04:11:19-07:00', width: 7339, height: 10032,
+  images: { thumb: 'rosette/thumb.webp?v=254', preview: 'rosette/framed.webp?v=254', full: 'rosette/full.webp?v=254' },
+  sha256: 'af8403e778d1c36fcc5052c5c339b82df42ed78e641317c8dd2a43f66f513909',
   equipment: 'ES127 · ASI533MC Pro', integrationSeconds: rosetteSeconds, capturedHours: null,
   filters: [{filter: 'L-eXtreme Pro', seconds: rosetteSeconds, frames: rosetteFrames}],
-  imageNote: 'Five nights · 12 panels · ' + rosetteSummary + ' across the mosaic'
+  imageNote: 'Seven nights · 14 panels · ' + rosetteSummary + ' across the mosaic'
 };
 const photographs = galleryData.map(target => {
   if (target.id === 'ngc2244') target = { ...target, ...framedRosette };
@@ -88,16 +88,17 @@ function render() {
     copy.append(element('span', target.aliases, 'alias'), element('strong', target.name),
       element('span', target.subtype, 'meta'));
     card.append(image, copy);
-    if (target.id === 'ngc2244') {
-      const summary = element('span', rosetteSummary, 'meta');
+    if (['ngc2244','m33'].includes(target.id)) {
+      const tri = target.id === 'm33';
+      const summary = element('span', tri ? 'Mosaic · 26 exposures · 2 h 10 min' : rosetteSummary, 'meta');
       summary.style.display = 'block';
       summary.style.textWrap = 'balance';
       copy.append(summary);
       const tile = element('div', '', 'rosette-tile');
       tile.dataset.entry = target.id;
       const link = element('a', 'Interactive mosaic →');
-      link.href = 'rosette.html#build';
-      link.setAttribute('aria-label', 'Watch the Rosette mosaic come together panel by panel');
+      link.href = tri ? 'triangulum.html#build' : 'rosette.html#build';
+      link.setAttribute('aria-label', 'Watch the ' + (tri ? 'Triangulum' : 'Rosette') + ' mosaic come together panel by panel');
       tile.append(card, link);
       return tile;
     }
@@ -117,6 +118,7 @@ function openDetail(target) {
   byId('detail-title').textContent = target.name;
   byId('description').textContent = target.description ?? '';
   byId('rosette-link').hidden = target.id !== 'ngc2244';
+  byId('triangulum-link').hidden = target.id !== 'm33';
   byId('description').hidden = !target.description;
   const source = byId('source');
   source.hidden = !target.source;
