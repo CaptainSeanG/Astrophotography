@@ -4,17 +4,17 @@ const viewer = byId('viewer');
 const stage = byId('stage');
 const full = byId('full');
 // The library export tracks a single pointing. Use the standalone mosaic for this entry.
-const rosetteFrames = 254;
+const rosetteFrames = 283;
 const rosetteSeconds = rosetteFrames * 300;
 const rosetteTime = Math.floor(rosetteSeconds / 3600) + ' h ' + (rosetteSeconds % 3600) / 60 + ' min';
 const rosetteSummary = rosetteFrames + ' exposures · ' + rosetteTime;
 const framedRosette = {
-  finished: '2026-12-18T04:11:19-07:00', width: 7339, height: 10032,
-  images: { thumb: 'rosette/thumb.webp?v=254', preview: 'rosette/framed.webp?v=254', full: 'rosette/full.webp?v=254' },
-  sha256: 'af8403e778d1c36fcc5052c5c339b82df42ed78e641317c8dd2a43f66f513909',
+  finished: '2026-12-19T03:18:22-07:00', width: 7339, height: 10032,
+  images: { thumb: 'rosette/thumb.webp?v=283', preview: 'rosette/framed.webp?v=283', full: 'rosette/full.webp?v=283' },
+  sha256: 'a25c20f0f6452c0c1af98ad6ea94de68b150c9a91654068b637666e5f9475c4f',
   equipment: 'ES127 · ASI533MC Pro', integrationSeconds: rosetteSeconds, capturedHours: null,
   filters: [{filter: 'L-eXtreme Pro', seconds: rosetteSeconds, frames: rosetteFrames}],
-  imageNote: 'Seven nights · 14 panels · ' + rosetteSummary + ' across the mosaic'
+  imageNote: 'Eight nights · 14 panels · ' + rosetteSummary + ' across the mosaic'
 };
 const photographs = galleryData.map(target => {
   if (target.id === 'ngc2244') target = { ...target, ...framedRosette };
@@ -90,7 +90,7 @@ function render() {
     card.append(image, copy);
     if (['ngc2244','m33'].includes(target.id)) {
       const tri = target.id === 'm33';
-      const summary = element('span', tri ? 'Mosaic · 26 exposures · 2 h 10 min' : rosetteSummary, 'meta');
+      const summary = element('span', tri ? 'Mosaic · 45 exposures · 3 h 45 min' : rosetteSummary, 'meta');
       summary.style.display = 'block';
       summary.style.textWrap = 'balance';
       copy.append(summary);
