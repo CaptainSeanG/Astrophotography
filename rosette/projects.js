@@ -1,7 +1,8 @@
 // A pair always covers the same patch. The two historical panoramas have different canvas origins.
 for (const panel of document.querySelectorAll('.project[data-pair]')) {
   const [before, after] = panel.dataset.pair.split('|');
-  const reveal = comparison(panel,before,after);
+  const correction = panel.id === 'background';
+  const reveal = correction ? comparison(panel,'original','corrected') : comparison(panel,before,after);
   const fields = panel.querySelectorAll('[data-patch]');
   const images = panel.querySelectorAll('.sky img');
   const caption = panel.querySelector('figcaption');
@@ -13,7 +14,7 @@ for (const panel of document.querySelectorAll('.project[data-pair]')) {
     const full=key==='full';
     const pair=[after,before].map(day=>{
       const img=new Image();
-      img.src=panel.dataset.folder+'/'+key+'-'+day+'.jpg';
+      img.src=panel.dataset.folder+'/'+key+'-'+day+'.jpg'+(panel.dataset.rev?'?v='+panel.dataset.rev:'');
       return img;
     });
     caption.textContent='Loading the same patch of sky…';
@@ -25,7 +26,7 @@ for (const panel of document.querySelectorAll('.project[data-pair]')) {
     fields.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
     images.forEach((img,i)=>{
       img.src=pair[i].src;
-      img.alt=(full?'Rosette mosaic':key)+' on December '+(i?before:after);
+      img.alt=(full?'Rosette mosaic':key)+(correction ? (i?' original':' corrected') : ' on December '+(i?before:after));
     });
     sky.style.aspectRatio=pair[0].naturalWidth+'/'+pair[0].naturalHeight;
     const old=images[1].style;
@@ -33,7 +34,7 @@ for (const panel of document.querySelectorAll('.project[data-pair]')) {
     old.left=full?panel.dataset.oldLeft:'0';
     old.height=full?panel.dataset.oldHeight:'100%';
     old.top=full?panel.dataset.oldTop:'0';
-    caption.textContent=full?first+' → '+last+' across the mosaic. Black marks unobserved sky.':
+    caption.textContent=correction ? (full?'Full sky':key)+' · Original and corrected renderings of the same December 19 data.' : full?first+' → '+last+' across the mosaic. Black marks unobserved sky.':
       key+' · '+first+' → '+last+' min at field center. Same 1,280 × 900 pixels on both dates.';
     reveal(50);
   };

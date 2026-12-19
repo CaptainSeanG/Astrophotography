@@ -10,8 +10,8 @@ const rosetteTime = Math.floor(rosetteSeconds / 3600) + ' h ' + (rosetteSeconds 
 const rosetteSummary = rosetteFrames + ' exposures · ' + rosetteTime;
 const framedRosette = {
   finished: '2026-12-19T03:18:22-07:00', width: 7339, height: 10032,
-  images: { thumb: 'rosette/thumb.webp?v=283', preview: 'rosette/framed.webp?v=283', full: 'rosette/full.webp?v=283' },
-  sha256: 'a25c20f0f6452c0c1af98ad6ea94de68b150c9a91654068b637666e5f9475c4f',
+  images: { thumb: 'rosette/thumb.webp?v=283b', preview: 'rosette/framed.webp?v=283b', full: 'rosette/full.webp?v=283b' },
+  sha256: '6045ddbb122617c16bc21406e750f44b0659567544255eb739bbf961a858e4c2',
   equipment: 'ES127 · ASI533MC Pro', integrationSeconds: rosetteSeconds, capturedHours: null,
   filters: [{filter: 'L-eXtreme Pro', seconds: rosetteSeconds, frames: rosetteFrames}],
   imageNote: 'Eight nights · 14 panels · ' + rosetteSummary + ' across the mosaic'
