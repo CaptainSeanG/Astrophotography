@@ -1,5 +1,6 @@
 // Object types are keyed by the LIGHT Library’s canonical target IDs.
 const targetCatalog = {
+  "ic1613": {"type":"Galaxy","subtype":"Dwarf irregular galaxy","name":"Caldwell 51","aliases":"IC 1613, C51, IC1613"},
   "ngc2371": {"type":"Nebula","subtype":"Planetary nebula","aliases":"NGC 2371/2"},
   "ngc2392": {"type":"Nebula","subtype":"Planetary nebula","aliases":"Lion Nebula, Caldwell 39"},
   "ngc772": {"type":"Galaxy","subtype":"Spiral galaxy","name":"Fiddlehead Galaxy","aliases":"NGC 772, Arp 78"},

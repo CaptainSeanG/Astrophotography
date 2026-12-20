@@ -1513,5 +1513,30 @@ const galleryData = [
     "capturedHours": 5.5,
     "type": "Galaxy",
     "subtype": "Spiral galaxy"
+  },
+  {
+    "id": "ic1613",
+    "name": "Caldwell 51",
+    "aliases": "C51, IC 1613, IC1613",
+    "finished": "2026-12-20T19:35:56.5600000+00:00",
+    "width": 2919,
+    "height": 2965,
+    "images": {
+      "thumb": "images/ic1613-61dffa09836b3a13bdab-thumb.webp",
+      "preview": "images/ic1613-61dffa09836b3a13bdab-preview.webp",
+      "full": "images/ic1613-61dffa09836b3a13bdab-full.webp"
+    },
+    "sha256": "61dffa09836b3a13bdab11281f85a4f7320ebe373e64b78afddefa8ba12dae3b",
+    "integrationSeconds": 34200.0,
+    "filters": [
+      {
+        "filter": "Broadband",
+        "seconds": 34200,
+        "frames": 114
+      }
+    ],
+    "capturedHours": 9.58,
+    "type": "Galaxy",
+    "subtype": "Dwarf irregular galaxy"
   }
 ];
