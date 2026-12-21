@@ -26,7 +26,7 @@ for (const panel of document.querySelectorAll('.project[data-pair]')) {
     fields.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
     images.forEach((img,i)=>{
       img.src=pair[i].src;
-      img.alt=(full?'Rosette mosaic':key)+(correction ? (i?' original':' corrected') : ' on December '+(i?before:after));
+      img.alt=(full?(panel.id==='deeper'?'Triangulum mosaic':'Rosette mosaic'):key)+(correction ? (i?' original':' corrected') : ' on December '+(i?before:after));
     });
     sky.style.aspectRatio=pair[0].naturalWidth+'/'+pair[0].naturalHeight;
     const old=images[1].style;
