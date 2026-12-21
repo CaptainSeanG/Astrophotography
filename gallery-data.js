@@ -1520,23 +1520,17 @@ const galleryData = [
     "aliases": "C51, IC 1613, IC1613",
     "type": "Galaxy",
     "subtype": "Dwarf irregular galaxy",
-    "finished": "2026-12-21T02:29:37.1150000+00:00",
-    "width": 2921,
-    "height": 2963,
+    "finished": "2026-12-21T19:52:56.3631896+00:00",
+    "width": 2500,
+    "height": 2500,
     "images": {
-      "thumb": "images/ic1613-4d1b495d5b1461d9c937-thumb.webp",
-      "preview": "images/ic1613-4d1b495d5b1461d9c937-preview.webp",
-      "full": "images/ic1613-4d1b495d5b1461d9c937-full.webp"
+      "thumb": "images/ic1613-2e988272f8bb23c5e19b-thumb.webp",
+      "preview": "images/ic1613-2e988272f8bb23c5e19b-preview.webp",
+      "full": "images/ic1613-2e988272f8bb23c5e19b-full.webp"
     },
-    "sha256": "4d1b495d5b1461d9c9379972b143599ab172308315ce0ab7cb5f7c244c769880",
-    "integrationSeconds": 34200.0,
-    "filters": [
-      {
-        "filter": "Broadband",
-        "seconds": 34200,
-        "frames": 114
-      }
-    ],
+    "sha256": "2e988272f8bb23c5e19bd651791547ef480b0bbaed2148d91914b201731fde69",
+    "integrationSeconds": null,
+    "filters": [],
     "capturedHours": 9.58
   }
 ];
