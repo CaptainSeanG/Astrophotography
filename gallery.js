@@ -90,7 +90,7 @@ function render() {
     card.append(image, copy);
     if (['ngc2244','m33'].includes(target.id)) {
       const tri = target.id === 'm33';
-      const summary = element('span', tri ? 'Mosaic · 90 exposures · 7 h 30 min' : rosetteSummary, 'meta');
+      const summary = element('span', tri ? 'Mosaic · 98 exposures · 8 h 10 min' : rosetteSummary, 'meta');
       summary.style.display = 'block';
       summary.style.textWrap = 'balance';
       copy.append(summary);
