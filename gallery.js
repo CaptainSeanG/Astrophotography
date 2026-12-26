@@ -3,21 +3,77 @@ const detail = byId('detail');
 const viewer = byId('viewer');
 const stage = byId('stage');
 const full = byId('full');
-// The library export tracks a single pointing. Use the standalone mosaic for this entry.
-const rosetteFrames = 325;
-const rosetteSeconds = rosetteFrames * 300;
-const rosetteTime = Math.floor(rosetteSeconds / 3600) + ' h ' + (rosetteSeconds % 3600) / 60 + ' min';
-const rosetteSummary = rosetteFrames + ' exposures · ' + rosetteTime;
-const framedRosette = {
-  finished: '2026-12-21T03:36:40-07:00', width: 7339, height: 10032,
-  images: { thumb: 'rosette/thumb.webp?v=325', preview: 'rosette/framed.webp?v=325', full: 'rosette/full.webp?v=325' },
-  sha256: '93ba5f31e29ef36eaedac0bbebaf27f676764d025fd7734f7121aa6c4d97e380',
-  equipment: 'ES127 · ASI533MC Pro', integrationSeconds: rosetteSeconds, capturedHours: null,
-  filters: [{filter: 'L-eXtreme Pro', seconds: rosetteSeconds, frames: rosetteFrames}],
-  imageNote: 'Ten nights · 14 panels · ' + rosetteSummary + ' across the mosaic'
+// Keep the processed mosaic editions separate from the automated single-field export.
+const editions = {
+  "ngc2244": {
+    "finished": "2026-12-26T00:26:18-07:00",
+    "width": 7339,
+    "height": 10032,
+    "images": {
+      "thumb": "rosette/night-eleven/thumb.webp",
+      "preview": "rosette/night-eleven/framed.webp",
+      "full": "rosette/night-eleven/full.webp"
+    },
+    "sha256": "19bb7fee6ce94c0ed24ef12db9d9e5df86f0bcf6594024d2c6cf8eac38bf8edc",
+    "equipment": "ES127 · ASI533MC Pro",
+    "integrationSeconds": 102600,
+    "capturedHours": null,
+    "filters": [
+      {
+        "filter": "L-eXtreme Pro",
+        "seconds": 102600,
+        "frames": 342
+      }
+    ],
+    "imageNote": "Eleven nights · 14 panels · 28 h 30 min across the mosaic"
+  },
+  "m33": {
+    "finished": "2026-12-25T19:51:19-07:00",
+    "width": 6448,
+    "height": 6386,
+    "images": {
+      "thumb": "triangulum/night-eight/thumb.webp",
+      "preview": "triangulum/night-eight/framed.webp",
+      "full": "triangulum/night-eight/full.webp"
+    },
+    "sha256": "77bf9ff5f007c2124e179cf8ddc7201673600772e376fb2e7b7b4c9c376b83f0",
+    "equipment": "ES127 · ASI533MC Pro",
+    "integrationSeconds": 26700,
+    "capturedHours": null,
+    "filters": [
+      {
+        "filter": "L-eXtreme Pro",
+        "seconds": 26700,
+        "frames": 89
+      }
+    ],
+    "imageNote": "Four panels · 7 h 25 min in dual-band light. The project also includes 3 h 40 min of separate IR/Cut data."
+  },
+  "ngc224": {
+    "finished": "2026-12-25T21:19:06-07:00",
+    "width": 2944,
+    "height": 2944,
+    "images": {
+      "thumb": "andromeda/p01/thumb.webp",
+      "preview": "andromeda/p01/preview.webp",
+      "full": "andromeda/p01/full.webp"
+    },
+    "sha256": "802a4393a7ba545a49c115d7c2bf5d2b6e68a7c45b144238d225263bb5f894b1",
+    "equipment": "ES127 · ASI533MC Pro",
+    "integrationSeconds": 7200,
+    "capturedHours": null,
+    "filters": [
+      {
+        "filter": "L-eXtreme Pro",
+        "seconds": 7200,
+        "frames": 24
+      }
+    ],
+    "imageNote": "Andromeda · P01 only · 24 five-minute exposures over three nights"
+  }
 };
 const photographs = galleryData.map(target => {
-  if (target.id === 'ngc2244') target = { ...target, ...framedRosette };
+  if (editions[target.id]) target = { ...target, ...editions[target.id] };
   const catalog = targetCatalog[target.id] ?? {};
   const aliases = [target.aliases, catalog.aliases].filter(Boolean).join(', ').split(', ');
   return { ...target, ...catalog, ...(targetDetails[target.id] ?? {}), libraryName: catalog.libraryName ?? target.name, aliases: [...new Set(aliases)].join(', ') };
@@ -88,17 +144,18 @@ function render() {
     copy.append(element('span', target.aliases, 'alias'), element('strong', target.name),
       element('span', target.subtype, 'meta'));
     card.append(image, copy);
-    if (['ngc2244','m33'].includes(target.id)) {
+    if (['ngc2244','m33','ngc224'].includes(target.id)) {
       const tri = target.id === 'm33';
-      const summary = element('span', tri ? 'Mosaic · 98 exposures · 8 h 10 min' : rosetteSummary, 'meta');
+      const m31 = target.id === 'ngc224';
+      const summary = element('span', m31 ? 'P01 · 24 exposures · 2 h' : tri ? 'Dual-band · 89 exposures · 7 h 25 min' : '342 exposures · 28 h 30 min', 'meta');
       summary.style.display = 'block';
       summary.style.textWrap = 'balance';
       copy.append(summary);
       const tile = element('div', '', 'rosette-tile');
       tile.dataset.entry = target.id;
-      const link = element('a', 'Interactive mosaic →');
-      link.href = tri ? 'triangulum.html#build' : 'rosette.html#build';
-      link.setAttribute('aria-label', 'Watch the ' + (tri ? 'Triangulum' : 'Rosette') + ' mosaic come together panel by panel');
+      const link = element('a', m31 ? 'P01 and coverage →' : 'Interactive mosaic →');
+      link.href = m31 ? 'andromeda.html' : tri ? 'triangulum.html#build' : 'rosette.html#build';
+      link.setAttribute('aria-label', m31 ? 'Explore Andromeda P01 and its coverage map' : 'Watch the ' + (tri ? 'Triangulum' : 'Rosette') + ' mosaic come together panel by panel');
       tile.append(card, link);
       return tile;
     }
@@ -118,6 +175,7 @@ function openDetail(target) {
   byId('detail-title').textContent = target.name;
   byId('description').textContent = target.description ?? '';
   byId('rosette-link').hidden = target.id !== 'ngc2244';
+  byId('andromeda-link').hidden = target.id !== 'ngc224';
   byId('triangulum-link').hidden = target.id !== 'm33';
   byId('description').hidden = !target.description;
   const source = byId('source');
